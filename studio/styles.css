@@ -1,0 +1,264 @@
+:root {
+  --bg: #f4efe6;
+  --panel: #f8f6f1;
+  --ink: #1f1a15;
+  --muted: #6c6257;
+  --line: #d7cec2;
+  --accent: #b8502e;
+  --accent-dark: #8e3d21;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.masthead {
+  min-height: 34vh;
+  padding: 32px 24px 72px;
+  background-image:
+    linear-gradient(rgba(24, 19, 15, 0.48), rgba(24, 19, 15, 0.34)),
+    url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: end;
+}
+
+.masthead-copy {
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #f4ddcc;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.masthead h1 {
+  margin: 0;
+  max-width: 860px;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 0.95;
+  color: #fff7ef;
+  font-weight: 400;
+}
+
+.lede {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: #f2e6da;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.workspace {
+  max-width: 1280px;
+  margin: -40px auto 0;
+  padding: 0 24px 32px;
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.controls,
+.results {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.controls {
+  padding: 20px;
+}
+
+.results {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+
+.section-head {
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fffdfa;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-row,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff9f2;
+}
+
+.primary:hover {
+  background: var(--accent-dark);
+}
+
+.secondary {
+  background: #fffdfa;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.secondary:hover {
+  background: #f2ece3;
+}
+
+.toolbar {
+  margin-bottom: 14px;
+}
+
+.tab-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdfa;
+}
+
+.summary-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.output-pane {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdfa;
+  overflow: auto;
+}
+
+pre {
+  margin: 0;
+  min-height: 100%;
+  padding: 18px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead {
+    min-height: 42vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    padding: 20px 16px 64px;
+  }
+
+  .workspace {
+    padding: 0 16px 24px;
+  }
+
+  .field-grid,
+  .summary-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead h1 {
+    font-size: 48px;
+  }
+}

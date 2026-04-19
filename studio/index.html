@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Writer Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="masthead-copy">
+          <p class="eyebrow">Book Writer Mini Workflow</p>
+          <h1>Turn a topic into a draft package you can actually publish.</h1>
+          <p class="lede">
+            Fill in the core inputs, generate a compact `book-writer` workflow, then copy the manuscript or
+            publishing version straight into Substack or Naver Blog.
+          </p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="controls" aria-labelledby="controls-title">
+          <div class="section-head">
+            <h2 id="controls-title">Inputs</h2>
+            <p>Everything here feeds the mini `book-writer` output set.</p>
+          </div>
+
+          <form id="writer-form">
+            <label>
+              Topic / Working title
+              <input id="topic" name="topic" type="text" placeholder="10 Career Truths I Learned in My 40s" required />
+            </label>
+
+            <label>
+              Key points
+              <textarea
+                id="points"
+                name="points"
+                rows="7"
+                placeholder="List the ideas, lessons, or angles you want covered."
+                required
+              ></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Audience
+                <input id="audience" name="audience" type="text" placeholder="Managers, mid-career professionals" />
+              </label>
+
+              <label>
+                Author
+                <input id="author" name="author" type="text" placeholder="Yangkyu Oh" />
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Language
+                <select id="language" name="language">
+                  <option value="English">English</option>
+                  <option value="Korean">Korean</option>
+                </select>
+              </label>
+
+              <label>
+                Platform
+                <select id="platform" name="platform">
+                  <option value="Substack">Substack</option>
+                  <option value="Naver Blog">Naver Blog</option>
+                  <option value="Generic Blog">Generic Blog</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Length
+                <input id="length" name="length" type="text" placeholder="Around 5,000 characters" />
+              </label>
+
+              <label>
+                Tone
+                <input id="tone" name="tone" type="text" placeholder="Direct, practical, reflective" />
+              </label>
+            </div>
+
+            <label>
+              Notes or source material
+              <textarea
+                id="notes"
+                name="notes"
+                rows="5"
+                placeholder="Paste quotes, research notes, article links, or rough thoughts."
+              ></textarea>
+            </label>
+
+            <div class="action-row">
+              <button type="submit" class="primary">Generate Draft Package</button>
+              <button type="button" id="load-sample" class="secondary">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="section-head">
+            <h2 id="results-title">Outputs</h2>
+            <p>Reference, plan, review, manuscript, and publishing version.</p>
+          </div>
+
+          <div class="toolbar">
+            <label class="tab-label" for="output-select">View</label>
+            <select id="output-select" aria-label="Select output"></select>
+            <button type="button" id="copy-output" class="secondary">Copy Current</button>
+            <button type="button" id="download-output" class="secondary">Download .md</button>
+          </div>
+
+          <div class="summary-strip">
+            <div>
+              <span class="summary-label">Slug</span>
+              <strong id="summary-slug">-</strong>
+            </div>
+            <div>
+              <span class="summary-label">Workflow</span>
+              <strong>mini `book-writer`</strong>
+            </div>
+            <div>
+              <span class="summary-label">Platform</span>
+              <strong id="summary-platform">-</strong>
+            </div>
+          </div>
+
+          <article class="output-pane">
+            <pre id="output-content">Generate a draft package to see the output here.</pre>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

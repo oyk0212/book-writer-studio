@@ -85,15 +85,21 @@ if [[ -f "$COVER" ]]; then
 fi
 
 # Run pandoc.
+PANDOC_CMD=(
+  pandoc "$MANUSCRIPT"
+  --from markdown
+  --to epub3
+  --metadata-file="$META_YAML"
+  --toc --toc-depth=2
+  --split-level=1
+  --output "$OUTPUT"
+)
+if [[ -f "$COVER" ]]; then
+  PANDOC_CMD+=(--epub-cover-image="$COVER")
+fi
+
 set +e
-pandoc "$MANUSCRIPT" \
-  --from markdown \
-  --to epub3 \
-  --metadata-file="$META_YAML" \
-  "${COVER_ARG[@]}" \
-  --toc --toc-depth=2 \
-  --split-level=1 \
-  --output "$OUTPUT" 2>"${WS}/.pandoc_err"
+"${PANDOC_CMD[@]}" 2>"${WS}/.pandoc_err"
 PANDOC_EXIT=$?
 set -e
 
